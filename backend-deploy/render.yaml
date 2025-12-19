@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bookmyshow-backend
+    env: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/cities
+    envVars:
+      - key: PORT
+        generateValue: true
+      - key: JAVA_OPTS
+        value: -Xmx256m -Xms128m
